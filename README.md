@@ -93,7 +93,7 @@ dotnet test
 | Integração | 31 | Endpoints, migrações, 20 envios simultâneos, Outbox, retry, DLQ, queda e retorno do broker |
 | Arquitetura | 6 | Dependências entre camadas, visibilidade dos adaptadores, ausência de `async void` |
 
-Cobertura de linhas, unindo testes unitários e de integração: **94,7%** (sem as migrações geradas). Para medir:
+Cobertura de linhas, unindo testes unitários e de integração: **95,8%** (medida no CI em `Release`, sem as migrações geradas). Para medir:
 
 ```bash
 dotnet test --settings coverage.runsettings --collect "XPlat Code Coverage" --results-directory TestResults
@@ -102,7 +102,22 @@ python3 scripts/coverage.py TestResults
 
 Com o ambiente no ar, `API_KEY=<chave de escrita> scripts/smoke.sh` envia os três exemplos e confere os resumos.
 
-<!-- carga -->
+### Teste de carga
+
+[`load/documents.js`](load/documents.js) usa k6 e roda também no CI. Resultado da [execução 51360639400](https://github.com/thalesaugustodias/fiscal-document-api/actions/runs/51360639400): 20 usuários virtuais (5 por cenário, simultâneos) por 30 segundos, com API, Worker, PostgreSQL, RabbitMQ e k6 na mesma máquina `ubuntu-24.04` do GitHub.
+
+| Cenário | Requisições | Vazão | Média | P95 | P99 | Erros |
+|---|---:|---:|---:|---:|---:|---:|
+| Envio de NF-e nova | 8.028 | 267/s | 18,4 ms | 30,5 ms | 39,1 ms | 0% |
+| Reenvio de NF-e já recebida | 7.334 | 244/s | 20,1 ms | 33,6 ms | 43,5 ms | 0% |
+| Consulta por id | 13.802 | 460/s | 10,8 ms | 19,6 ms | 25,5 ms | 0% |
+| Listagem com filtros | 6.169 | 206/s | 24,1 ms | 41,3 ms | 53,7 ms | 0% |
+
+Ao fim da carga, 4.178 documentos aguardavam resumo, e todos foram concluídos em cerca de 4 segundos. A ingestão é, portanto, mais rápida que o consumo sob carga, e o Outbox absorve a diferença. É uma referência curta em máquina compartilhada e banco quase vazio, não uma medida de capacidade.
+
+```bash
+k6 run -e API_KEY=<chave de escrita> load/documents.js
+```
 
 ## Endpoints
 
