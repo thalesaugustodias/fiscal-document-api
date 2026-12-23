@@ -102,6 +102,14 @@ python3 scripts/coverage.py TestResults
 
 Com o ambiente no ar, `API_KEY=<chave de escrita> scripts/smoke.sh` envia os três exemplos e confere os resumos.
 
+### Testes manuais dos endpoints
+
+[`docs/manual-tests.json`](docs/manual-tests.json) registra 62 chamadas HTTP a uma API e um Worker em execução, cobrindo todos os endpoints: requisição enviada, status esperado e resposta recebida. Para repetir, com o ambiente no ar e o banco vazio:
+
+```bash
+WRITER_KEY=<chave de escrita> READER_KEY=<chave de leitura> python3 scripts/manual_tests.py
+```
+
 ### Teste de carga
 
 [`load/documents.js`](load/documents.js) usa k6 e roda também no CI. Resultado da [execução 51360639400](https://github.com/thalesaugustodias/fiscal-document-api/actions/runs/51360639400): 20 usuários virtuais (5 por cenário, simultâneos) por 30 segundos, com API, Worker, PostgreSQL, RabbitMQ e k6 na mesma máquina `ubuntu-24.04` do GitHub.

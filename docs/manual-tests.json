@@ -1,0 +1,1864 @@
+{
+  "description": "Requisições enviadas a uma API e um Worker em execução, com as respostas recebidas. Gerado por scripts/manual_tests.py. As chaves de API aparecem só pelo nome do perfil.",
+  "executedAt": "2026-12-23T15:08:54Z",
+  "total": 62,
+  "passed": 62,
+  "failed": 0,
+  "tests": [
+    {
+      "id": 1,
+      "name": "Processo ativo",
+      "request": {
+        "method": "GET",
+        "path": "/health",
+        "apiKey": null
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": "Healthy"
+      },
+      "passed": true
+    },
+    {
+      "id": 2,
+      "name": "Pronto para receber requisições",
+      "request": {
+        "method": "GET",
+        "path": "/health/ready",
+        "apiKey": null
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": "Healthy"
+      },
+      "passed": true
+    },
+    {
+      "id": 3,
+      "name": "Contrato OpenAPI",
+      "request": {
+        "method": "GET",
+        "path": "/swagger/v1/swagger.json",
+        "apiKey": null
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "paths": [
+            "/api/v1/documents",
+            "/api/v1/documents/{id}",
+            "/api/v1/documents/{id}/processing-summary",
+            "/api/v1/documents/{id}/xml"
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 4,
+      "name": "Interface do Swagger",
+      "request": {
+        "method": "GET",
+        "path": "/swagger/index.html",
+        "apiKey": null
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": "<página HTML>"
+      },
+      "passed": true
+    },
+    {
+      "id": 5,
+      "name": "Sem chave de API",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents",
+        "apiKey": null
+      },
+      "expectedStatus": 401,
+      "response": {
+        "status": 401,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+          "title": "Unauthorized",
+          "status": 401,
+          "correlationId": "3f2753a55cb44725a3b06b2da9ce6e5b"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 6,
+      "name": "Chave de API inválida",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents",
+        "apiKey": "inválida"
+      },
+      "expectedStatus": 401,
+      "response": {
+        "status": 401,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+          "title": "Unauthorized",
+          "status": 401,
+          "correlationId": "61c5cdeac5b74ce1bb9777d0e76c9ad0"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 7,
+      "name": "Chave de leitura não pode enviar",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "leitura",
+        "multipart": {
+          "field": "file",
+          "filename": "nfe.xml",
+          "source": "samples/nfe.xml"
+        }
+      },
+      "expectedStatus": 403,
+      "response": {
+        "status": 403,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+          "title": "Forbidden",
+          "status": 403,
+          "correlationId": "240cb95e421243f4aa1f819299b7952d"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 8,
+      "name": "Enviar NF-e",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "nfe.xml",
+          "source": "samples/nfe.xml"
+        }
+      },
+      "expectedStatus": 201,
+      "response": {
+        "status": 201,
+        "body": {
+          "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+          "type": "NFE",
+          "fiscalKey": "35261111222333000181550010000010011123456789",
+          "status": "Received",
+          "receivedAt": "2026-12-23T15:08:51.3014774+00:00",
+          "duplicate": false
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 9,
+      "name": "Enviar CT-e",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "cte.xml",
+          "source": "samples/cte.xml"
+        }
+      },
+      "expectedStatus": 201,
+      "response": {
+        "status": 201,
+        "body": {
+          "id": "01a2a372-ae15-7ce2-87d4-a8a983927928",
+          "type": "CTE",
+          "fiscalKey": "41261144455566000183570010000020011123456783",
+          "status": "Received",
+          "receivedAt": "2026-12-23T15:08:51.6058984+00:00",
+          "duplicate": false
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 10,
+      "name": "Enviar NFS-e do Padrão Nacional",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "nfse-nacional.xml",
+          "source": "samples/nfse-nacional.xml"
+        }
+      },
+      "expectedStatus": 201,
+      "response": {
+        "status": 201,
+        "body": {
+          "id": "01a2a372-ae26-75ee-8f5f-3263f439d67a",
+          "type": "NFSE",
+          "fiscalKey": "35503082211222333000181000000000300126111234567890",
+          "status": "Received",
+          "receivedAt": "2026-12-23T15:08:51.6229365+00:00",
+          "duplicate": false
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 11,
+      "name": "Reenviar a mesma NF-e devolve o documento existente",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "nfe.xml",
+          "source": "samples/nfe.xml"
+        }
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+          "type": "NFE",
+          "fiscalKey": "35261111222333000181550010000010011123456789",
+          "status": "Received",
+          "receivedAt": "2026-12-23T15:08:51.301477+00:00",
+          "duplicate": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 12,
+      "name": "Mesma chave com valor total alterado para 9999.99",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "nfe.xml",
+          "source": "samples/nfe.xml",
+          "replace": {
+            "from": "<vNF>1250.50</vNF>",
+            "to": "<vNF>9999.99</vNF>"
+          }
+        }
+      },
+      "expectedStatus": 409,
+      "response": {
+        "status": 409,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+          "title": "Conflict",
+          "status": 409,
+          "detail": "A chave fiscal já pertence ao documento 01a2a372-ace5-74f0-a697-a3bac04c71be, recebido com conteúdo diferente.",
+          "code": "divergent_content",
+          "correlationId": "c908f99336ac4b5bb719c43f21a79ed0"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 13,
+      "name": "XML malformado",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "documento.xml",
+          "content": "<NFe><infNFe>"
+        }
+      },
+      "expectedStatus": 400,
+      "response": {
+        "status": 400,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+          "title": "Bad Request",
+          "status": 400,
+          "detail": "O arquivo não é um XML bem-formado ou contém construções proibidas, como DTD.",
+          "code": "invalid_xml",
+          "correlationId": "1f927fe8c92a430199b878017b4d6668"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 14,
+      "name": "Ataque XXE",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "documento.xml",
+          "content": "<!DOCTYPE r [<!ENTITY x SYSTEM \"file:///etc/passwd\">]><r>&x;</r>"
+        }
+      },
+      "expectedStatus": 400,
+      "response": {
+        "status": 400,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+          "title": "Bad Request",
+          "status": 400,
+          "detail": "O arquivo não é um XML bem-formado ou contém construções proibidas, como DTD.",
+          "code": "invalid_xml",
+          "correlationId": "7aae1692d94d45bf9695a0d9035e588b"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 15,
+      "name": "Arquivo vazio",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "documento.xml",
+          "content": ""
+        }
+      },
+      "expectedStatus": 400,
+      "response": {
+        "status": 400,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+          "title": "Bad Request",
+          "status": 400,
+          "detail": "O arquivo está vazio.",
+          "code": "empty_file",
+          "correlationId": "1834a02ce192460d9aac6aed06675ea2"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 16,
+      "name": "XML que não é documento fiscal",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "documento.xml",
+          "content": "<pedido><id>1</id></pedido>"
+        }
+      },
+      "expectedStatus": 422,
+      "response": {
+        "status": 422,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc4918#section-11.2",
+          "title": "Unprocessable Entity",
+          "status": 422,
+          "detail": "Layout não suportado. São aceitos: NF-e 4.00 (modelo 55), CT-e 4.00 (modelo 57) e NFS-e do Padrão Nacional 1.x.",
+          "code": "unsupported_layout",
+          "correlationId": "f2a36b07ac4d4d9f91726d02fdc580dd"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 17,
+      "name": "NFS-e ABRASF não é suportada",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "documento.xml",
+          "content": "<CompNfse xmlns=\"http://www.abrasf.org.br/nfse.xsd\"/>"
+        }
+      },
+      "expectedStatus": 422,
+      "response": {
+        "status": 422,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc4918#section-11.2",
+          "title": "Unprocessable Entity",
+          "status": 422,
+          "detail": "Layout não suportado. São aceitos: NF-e 4.00 (modelo 55), CT-e 4.00 (modelo 57) e NFS-e do Padrão Nacional 1.x.",
+          "code": "unsupported_layout",
+          "correlationId": "b9c36bafc807443699936e99a181c72d"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 18,
+      "name": "NF-e sem a natureza da operação (natOp)",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "nfe.xml",
+          "source": "samples/nfe.xml",
+          "replace": {
+            "from": "<natOp>Venda de mercadoria</natOp>",
+            "to": ""
+          }
+        }
+      },
+      "expectedStatus": 422,
+      "response": {
+        "status": 422,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc4918#section-11.2",
+          "title": "Unprocessable Entity",
+          "status": 422,
+          "detail": "Campo obrigatório ausente: ide/natOp.",
+          "code": "invalid_document",
+          "correlationId": "9de718e95e7c428eb6870cd8010f992c"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 19,
+      "name": "NF-e com CNPJ do emitente inválido",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "nfe.xml",
+          "source": "samples/nfe.xml",
+          "replace": {
+            "from": "<CNPJ>11222333000181</CNPJ>",
+            "to": "<CNPJ>11222333000182</CNPJ>"
+          }
+        }
+      },
+      "expectedStatus": 422,
+      "response": {
+        "status": 422,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc4918#section-11.2",
+          "title": "Unprocessable Entity",
+          "status": 422,
+          "detail": "Valor inválido no campo emit/CNPJ.",
+          "code": "invalid_document",
+          "correlationId": "33bb6cd7bb3647adb4077ec6768df35a"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 20,
+      "name": "Extensão diferente de .xml",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "nota.pdf",
+          "content": "conteúdo"
+        }
+      },
+      "expectedStatus": 415,
+      "response": {
+        "status": 415,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.16",
+          "title": "Unsupported Media Type",
+          "status": 415,
+          "detail": "Envie um arquivo com extensão .xml.",
+          "code": "unsupported_file",
+          "correlationId": "f9b11569468e4ac0ad2f0a50eff7e02d"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 21,
+      "name": "Corpo JSON em vez de multipart",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "json": {
+          "xml": "<NFe/>"
+        }
+      },
+      "expectedStatus": 415,
+      "response": {
+        "status": 415,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.16",
+          "title": "Unsupported Media Type",
+          "status": 415,
+          "correlationId": "80993851314d48caacf345e8584877f4"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 22,
+      "name": "Arquivo acima de 2 MB",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "documento.xml",
+          "content": "<letra 'a' repetida 2097153 vezes>"
+        }
+      },
+      "expectedStatus": 413,
+      "response": {
+        "status": 413,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.14",
+          "title": "Content Too Large",
+          "status": 413,
+          "detail": "O arquivo excede o limite de 2097152 bytes.",
+          "code": "file_too_large",
+          "correlationId": "15542453cd4b4c3aa77fa3fe38b90c9a"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 23,
+      "name": "Detalhes da NF-e",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/01a2a372-ace5-74f0-a697-a3bac04c71be",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+          "type": "NFE",
+          "layout": "NF-e 4.00",
+          "fiscalKey": "35261111222333000181550010000010011123456789",
+          "issuerCnpj": "11222333000181",
+          "issuerName": "Comercial Exemplo Ltda",
+          "recipient": {
+            "taxIdKind": "CNPJ",
+            "taxId": "12ABC34501DE35",
+            "name": "Cliente Exemplo S.A."
+          },
+          "issuedAt": "2026-11-10T17:30:00+00:00",
+          "uf": "SP",
+          "number": 1001,
+          "series": "1",
+          "totalAmount": 1250.5,
+          "details": {
+            "kind": "NFE",
+            "operationNature": "Venda de mercadoria",
+            "itemCount": 2,
+            "productsAmount": 1250.5,
+            "icmsAmount": 225.09,
+            "authorizationProtocol": "135000000000001"
+          },
+          "status": "Completed",
+          "notes": null,
+          "internalReference": null,
+          "receivedAt": "2026-12-23T15:08:51.301477+00:00",
+          "updatedAt": "2026-12-23T15:08:54.068267+00:00",
+          "version": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 24,
+      "name": "Detalhes do CT-e",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/01a2a372-ae15-7ce2-87d4-a8a983927928",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "01a2a372-ae15-7ce2-87d4-a8a983927928",
+          "type": "CTE",
+          "layout": "CT-e 4.00",
+          "fiscalKey": "41261144455566000183570010000020011123456783",
+          "issuerCnpj": "44455566000183",
+          "issuerName": "Transportes Exemplo Ltda",
+          "recipient": {
+            "taxIdKind": "CNPJ",
+            "taxId": "11222333000181",
+            "name": "Comercial Exemplo Ltda"
+          },
+          "issuedAt": "2026-11-12T11:00:00+00:00",
+          "uf": "PR",
+          "number": 2001,
+          "series": "1",
+          "totalAmount": 890.75,
+          "details": {
+            "kind": "CTE",
+            "cfop": "6353",
+            "modal": "Rodoviário",
+            "originCity": "Curitiba",
+            "originUf": "PR",
+            "destinationCity": "São Paulo",
+            "destinationUf": "SP",
+            "cargoAmount": 15000.0,
+            "authorizationProtocol": "141000000000001"
+          },
+          "status": "Completed",
+          "notes": null,
+          "internalReference": null,
+          "receivedAt": "2026-12-23T15:08:51.605898+00:00",
+          "updatedAt": "2026-12-23T15:08:54.071767+00:00",
+          "version": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 25,
+      "name": "Detalhes da NFS-e, com o CPF do tomador mascarado",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/01a2a372-ae26-75ee-8f5f-3263f439d67a",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "01a2a372-ae26-75ee-8f5f-3263f439d67a",
+          "type": "NFSE",
+          "layout": "NFS-e Nacional 1.00",
+          "fiscalKey": "35503082211222333000181000000000300126111234567890",
+          "issuerCnpj": "11222333000181",
+          "issuerName": "Comercial Exemplo Ltda",
+          "recipient": {
+            "taxIdKind": "CPF",
+            "taxId": "***.456.789-**",
+            "name": null
+          },
+          "issuedAt": "2026-11-15T13:15:00+00:00",
+          "uf": "SP",
+          "number": 3001,
+          "series": "1",
+          "totalAmount": 500.0,
+          "details": {
+            "kind": "NFSE",
+            "issuingMunicipalityCode": "3550308",
+            "nationalTaxationCode": "010701",
+            "dpsNumber": "3001",
+            "competenceDate": "2026-11-15",
+            "serviceAmount": 500.0
+          },
+          "status": "Completed",
+          "notes": null,
+          "internalReference": null,
+          "receivedAt": "2026-12-23T15:08:51.622936+00:00",
+          "updatedAt": "2026-12-23T15:08:54.070743+00:00",
+          "version": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 26,
+      "name": "Documento inexistente",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/00000000-0000-0000-0000-000000000001",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 404,
+      "response": {
+        "status": 404,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+          "title": "Not Found",
+          "status": 404,
+          "detail": "Documento 00000000-0000-0000-0000-000000000001 não encontrado.",
+          "code": "document_not_found",
+          "correlationId": "fece174bcaa34151a8246a65ae085176"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 27,
+      "name": "Identificador que não é UUID",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/abc",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 404,
+      "response": {
+        "status": 404,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+          "title": "Not Found",
+          "status": 404,
+          "correlationId": "36eb868aa11d46ff98f5de3ff22143f4"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 28,
+      "name": "Correlation id informado pelo cliente",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/00000000-0000-0000-0000-000000000001",
+        "apiKey": "leitura",
+        "headers": {
+          "X-Correlation-Id": "teste-manual-1"
+        }
+      },
+      "expectedStatus": 404,
+      "response": {
+        "status": 404,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+          "title": "Not Found",
+          "status": 404,
+          "detail": "Documento 00000000-0000-0000-0000-000000000001 não encontrado.",
+          "code": "document_not_found",
+          "correlationId": "teste-manual-1"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 29,
+      "name": "Resumo da NF-e gerado pelo consumidor",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/01a2a372-ace5-74f0-a697-a3bac04c71be/processing-summary",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "documentId": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+          "eventId": "01a2a372-ace5-7b24-a879-e63b9d2e72f2",
+          "documentType": "NFE",
+          "issuerCnpj": "11222333000181",
+          "issuerName": "Comercial Exemplo Ltda",
+          "issuedAt": "2026-11-10T17:30:00+00:00",
+          "totalAmount": 1250.5,
+          "result": "Success",
+          "text": "NF-e nº 1001, série 1, emitente Comercial Exemplo Ltda (SP), valor total R$ 1.250,50; 2 item(ns), ICMS R$ 225,09.",
+          "consumedAt": "2026-12-23T15:08:54.068267+00:00"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 30,
+      "name": "Resumo do CT-e gerado pelo consumidor",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/01a2a372-ae15-7ce2-87d4-a8a983927928/processing-summary",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "documentId": "01a2a372-ae15-7ce2-87d4-a8a983927928",
+          "eventId": "01a2a372-ae15-7ad9-aab8-193a444613ef",
+          "documentType": "CTE",
+          "issuerCnpj": "44455566000183",
+          "issuerName": "Transportes Exemplo Ltda",
+          "issuedAt": "2026-11-12T11:00:00+00:00",
+          "totalAmount": 890.75,
+          "result": "Success",
+          "text": "CT-e nº 2001, série 1, emitente Transportes Exemplo Ltda (PR), valor total R$ 890,75; transporte de Curitiba/PR para São Paulo/SP.",
+          "consumedAt": "2026-12-23T15:08:54.071767+00:00"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 31,
+      "name": "Resumo da NFS-e gerado pelo consumidor",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/01a2a372-ae26-75ee-8f5f-3263f439d67a/processing-summary",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "documentId": "01a2a372-ae26-75ee-8f5f-3263f439d67a",
+          "eventId": "01a2a372-ae26-7d43-b5b1-28f3889da524",
+          "documentType": "NFSE",
+          "issuerCnpj": "11222333000181",
+          "issuerName": "Comercial Exemplo Ltda",
+          "issuedAt": "2026-11-15T13:15:00+00:00",
+          "totalAmount": 500.0,
+          "result": "Success",
+          "text": "NFS-e nº 3001, série 1, emitente Comercial Exemplo Ltda (SP), valor total R$ 500,00; serviço 010701, competência 11/2026.",
+          "consumedAt": "2026-12-23T15:08:54.070743+00:00"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 32,
+      "name": "Resumo de documento inexistente",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/00000000-0000-0000-0000-000000000001/processing-summary",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 404,
+      "response": {
+        "status": 404,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+          "title": "Not Found",
+          "status": 404,
+          "detail": "Documento 00000000-0000-0000-0000-000000000001 não encontrado.",
+          "code": "document_not_found",
+          "correlationId": "a8f9a8035c3142cb9f214382a6ec72b8"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 33,
+      "name": "Listar com os valores padrão",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "01a2a372-ae26-75ee-8f5f-3263f439d67a",
+              "type": "NFSE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-15T13:15:00+00:00",
+              "uf": "SP",
+              "number": 3001,
+              "series": "1",
+              "totalAmount": 500.0,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.622936+00:00"
+            },
+            {
+              "id": "01a2a372-ae15-7ce2-87d4-a8a983927928",
+              "type": "CTE",
+              "issuerCnpj": "44455566000183",
+              "issuerName": "Transportes Exemplo Ltda",
+              "issuedAt": "2026-11-12T11:00:00+00:00",
+              "uf": "PR",
+              "number": 2001,
+              "series": "1",
+              "totalAmount": 890.75,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.605898+00:00"
+            },
+            {
+              "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+              "type": "NFE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-10T17:30:00+00:00",
+              "uf": "SP",
+              "number": 1001,
+              "series": "1",
+              "totalAmount": 1250.5,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.301477+00:00"
+            }
+          ],
+          "page": 1,
+          "pageSize": 20,
+          "totalItems": 3,
+          "totalPages": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 34,
+      "name": "Segunda página de tamanho 2",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents?page=2&pageSize=2",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+              "type": "NFE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-10T17:30:00+00:00",
+              "uf": "SP",
+              "number": 1001,
+              "series": "1",
+              "totalAmount": 1250.5,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.301477+00:00"
+            }
+          ],
+          "page": 2,
+          "pageSize": 2,
+          "totalItems": 3,
+          "totalPages": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 35,
+      "name": "Filtrar por tipo",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents?type=CTE",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "01a2a372-ae15-7ce2-87d4-a8a983927928",
+              "type": "CTE",
+              "issuerCnpj": "44455566000183",
+              "issuerName": "Transportes Exemplo Ltda",
+              "issuedAt": "2026-11-12T11:00:00+00:00",
+              "uf": "PR",
+              "number": 2001,
+              "series": "1",
+              "totalAmount": 890.75,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.605898+00:00"
+            }
+          ],
+          "page": 1,
+          "pageSize": 20,
+          "totalItems": 1,
+          "totalPages": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 36,
+      "name": "Filtrar por UF",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents?uf=PR",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "01a2a372-ae15-7ce2-87d4-a8a983927928",
+              "type": "CTE",
+              "issuerCnpj": "44455566000183",
+              "issuerName": "Transportes Exemplo Ltda",
+              "issuedAt": "2026-11-12T11:00:00+00:00",
+              "uf": "PR",
+              "number": 2001,
+              "series": "1",
+              "totalAmount": 890.75,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.605898+00:00"
+            }
+          ],
+          "page": 1,
+          "pageSize": 20,
+          "totalItems": 1,
+          "totalPages": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 37,
+      "name": "Filtrar por período de emissão",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents?issuedFrom=2026-11-10&issuedTo=2026-11-10",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+              "type": "NFE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-10T17:30:00+00:00",
+              "uf": "SP",
+              "number": 1001,
+              "series": "1",
+              "totalAmount": 1250.5,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.301477+00:00"
+            }
+          ],
+          "page": 1,
+          "pageSize": 20,
+          "totalItems": 1,
+          "totalPages": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 38,
+      "name": "Filtrar por CNPJ com máscara (emitente ou destinatário)",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents?cnpj=11.222.333%2F0001-81",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "01a2a372-ae26-75ee-8f5f-3263f439d67a",
+              "type": "NFSE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-15T13:15:00+00:00",
+              "uf": "SP",
+              "number": 3001,
+              "series": "1",
+              "totalAmount": 500.0,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.622936+00:00"
+            },
+            {
+              "id": "01a2a372-ae15-7ce2-87d4-a8a983927928",
+              "type": "CTE",
+              "issuerCnpj": "44455566000183",
+              "issuerName": "Transportes Exemplo Ltda",
+              "issuedAt": "2026-11-12T11:00:00+00:00",
+              "uf": "PR",
+              "number": 2001,
+              "series": "1",
+              "totalAmount": 890.75,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.605898+00:00"
+            },
+            {
+              "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+              "type": "NFE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-10T17:30:00+00:00",
+              "uf": "SP",
+              "number": 1001,
+              "series": "1",
+              "totalAmount": 1250.5,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.301477+00:00"
+            }
+          ],
+          "page": 1,
+          "pageSize": 20,
+          "totalItems": 3,
+          "totalPages": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 39,
+      "name": "Filtrar por CNPJ alfanumérico",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents?cnpj=12ABC34501DE35",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+              "type": "NFE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-10T17:30:00+00:00",
+              "uf": "SP",
+              "number": 1001,
+              "series": "1",
+              "totalAmount": 1250.5,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.301477+00:00"
+            }
+          ],
+          "page": 1,
+          "pageSize": 20,
+          "totalItems": 1,
+          "totalPages": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 40,
+      "name": "Filtrar por status",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents?status=Completed",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "01a2a372-ae26-75ee-8f5f-3263f439d67a",
+              "type": "NFSE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-15T13:15:00+00:00",
+              "uf": "SP",
+              "number": 3001,
+              "series": "1",
+              "totalAmount": 500.0,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.622936+00:00"
+            },
+            {
+              "id": "01a2a372-ae15-7ce2-87d4-a8a983927928",
+              "type": "CTE",
+              "issuerCnpj": "44455566000183",
+              "issuerName": "Transportes Exemplo Ltda",
+              "issuedAt": "2026-11-12T11:00:00+00:00",
+              "uf": "PR",
+              "number": 2001,
+              "series": "1",
+              "totalAmount": 890.75,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.605898+00:00"
+            },
+            {
+              "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+              "type": "NFE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-10T17:30:00+00:00",
+              "uf": "SP",
+              "number": 1001,
+              "series": "1",
+              "totalAmount": 1250.5,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.301477+00:00"
+            }
+          ],
+          "page": 1,
+          "pageSize": 20,
+          "totalItems": 3,
+          "totalPages": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 41,
+      "name": "Combinar filtros",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents?uf=SP&type=NFSE&status=Completed&issuedFrom=2026-11-01",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "01a2a372-ae26-75ee-8f5f-3263f439d67a",
+              "type": "NFSE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-15T13:15:00+00:00",
+              "uf": "SP",
+              "number": 3001,
+              "series": "1",
+              "totalAmount": 500.0,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.622936+00:00"
+            }
+          ],
+          "page": 1,
+          "pageSize": 20,
+          "totalItems": 1,
+          "totalPages": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 42,
+      "name": "Ordenar por valor crescente",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents?sortBy=totalAmount&sortDirection=asc",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "01a2a372-ae26-75ee-8f5f-3263f439d67a",
+              "type": "NFSE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-15T13:15:00+00:00",
+              "uf": "SP",
+              "number": 3001,
+              "series": "1",
+              "totalAmount": 500.0,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.622936+00:00"
+            },
+            {
+              "id": "01a2a372-ae15-7ce2-87d4-a8a983927928",
+              "type": "CTE",
+              "issuerCnpj": "44455566000183",
+              "issuerName": "Transportes Exemplo Ltda",
+              "issuedAt": "2026-11-12T11:00:00+00:00",
+              "uf": "PR",
+              "number": 2001,
+              "series": "1",
+              "totalAmount": 890.75,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.605898+00:00"
+            },
+            {
+              "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+              "type": "NFE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-10T17:30:00+00:00",
+              "uf": "SP",
+              "number": 1001,
+              "series": "1",
+              "totalAmount": 1250.5,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.301477+00:00"
+            }
+          ],
+          "page": 1,
+          "pageSize": 20,
+          "totalItems": 3,
+          "totalPages": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 43,
+      "name": "Filtro sem resultados",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents?uf=RJ",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [],
+          "page": 1,
+          "pageSize": 20,
+          "totalItems": 0,
+          "totalPages": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 44,
+      "name": "Vários filtros inválidos",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents?page=0&pageSize=101&uf=XX&cnpj=123&type=ABC",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 400,
+      "response": {
+        "status": 400,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+          "title": "One or more validation errors occurred.",
+          "status": 400,
+          "errors": {
+            "page": [
+              "Deve ser um número inteiro de 1 a 10000."
+            ],
+            "pageSize": [
+              "Deve ser um número inteiro de 1 a 100."
+            ],
+            "cnpj": [
+              "CNPJ inválido."
+            ],
+            "uf": [
+              "UF inválida."
+            ],
+            "type": [
+              "Valores aceitos: NFE, CTE, NFSE."
+            ]
+          },
+          "code": "invalid_filter",
+          "correlationId": "bf04864781ce4dd7a06547b2cf4f80e1"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 45,
+      "name": "Chave de leitura não pode atualizar",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/documents/01a2a372-ace5-74f0-a697-a3bac04c71be",
+        "apiKey": "leitura",
+        "json": {
+          "notes": "Conferido pelo financeiro",
+          "internalReference": "PED-2026-001",
+          "version": 1
+        }
+      },
+      "expectedStatus": 403,
+      "response": {
+        "status": 403,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+          "title": "Forbidden",
+          "status": 403,
+          "correlationId": "0c703abcf105468f97c07d82ad86ffa4"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 46,
+      "name": "Atualizar anotações",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/documents/01a2a372-ace5-74f0-a697-a3bac04c71be",
+        "apiKey": "escrita",
+        "json": {
+          "notes": "Conferido pelo financeiro",
+          "internalReference": "PED-2026-001",
+          "version": 1
+        }
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+          "type": "NFE",
+          "layout": "NF-e 4.00",
+          "fiscalKey": "35261111222333000181550010000010011123456789",
+          "issuerCnpj": "11222333000181",
+          "issuerName": "Comercial Exemplo Ltda",
+          "recipient": {
+            "taxIdKind": "CNPJ",
+            "taxId": "12ABC34501DE35",
+            "name": "Cliente Exemplo S.A."
+          },
+          "issuedAt": "2026-11-10T17:30:00+00:00",
+          "uf": "SP",
+          "number": 1001,
+          "series": "1",
+          "totalAmount": 1250.5,
+          "details": {
+            "kind": "NFE",
+            "operationNature": "Venda de mercadoria",
+            "itemCount": 2,
+            "productsAmount": 1250.5,
+            "icmsAmount": 225.09,
+            "authorizationProtocol": "135000000000001"
+          },
+          "status": "Completed",
+          "notes": "Conferido pelo financeiro",
+          "internalReference": "PED-2026-001",
+          "receivedAt": "2026-12-23T15:08:51.301477+00:00",
+          "updatedAt": "2026-12-23T15:08:54.5790381+00:00",
+          "version": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 47,
+      "name": "A atualização foi persistida",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/01a2a372-ace5-74f0-a697-a3bac04c71be",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+          "type": "NFE",
+          "layout": "NF-e 4.00",
+          "fiscalKey": "35261111222333000181550010000010011123456789",
+          "issuerCnpj": "11222333000181",
+          "issuerName": "Comercial Exemplo Ltda",
+          "recipient": {
+            "taxIdKind": "CNPJ",
+            "taxId": "12ABC34501DE35",
+            "name": "Cliente Exemplo S.A."
+          },
+          "issuedAt": "2026-11-10T17:30:00+00:00",
+          "uf": "SP",
+          "number": 1001,
+          "series": "1",
+          "totalAmount": 1250.5,
+          "details": {
+            "kind": "NFE",
+            "operationNature": "Venda de mercadoria",
+            "itemCount": 2,
+            "productsAmount": 1250.5,
+            "icmsAmount": 225.09,
+            "authorizationProtocol": "135000000000001"
+          },
+          "status": "Completed",
+          "notes": "Conferido pelo financeiro",
+          "internalReference": "PED-2026-001",
+          "receivedAt": "2026-12-23T15:08:51.301477+00:00",
+          "updatedAt": "2026-12-23T15:08:54.579038+00:00",
+          "version": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 48,
+      "name": "Atualizar com versão desatualizada",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/documents/01a2a372-ace5-74f0-a697-a3bac04c71be",
+        "apiKey": "escrita",
+        "json": {
+          "notes": "Conferido pelo financeiro",
+          "internalReference": "PED-2026-001",
+          "version": 1
+        }
+      },
+      "expectedStatus": 409,
+      "response": {
+        "status": 409,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+          "title": "Conflict",
+          "status": 409,
+          "detail": "O documento foi alterado por outra operação (versão atual: 2). Consulte-o novamente antes de atualizar.",
+          "code": "version_conflict",
+          "correlationId": "40fc81b2fdb248a5bb580c155f4ca035"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 49,
+      "name": "Tentar alterar um dado fiscal",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/documents/01a2a372-ace5-74f0-a697-a3bac04c71be",
+        "apiKey": "escrita",
+        "json": {
+          "notes": "Conferido pelo financeiro",
+          "internalReference": "PED-2026-001",
+          "version": 2,
+          "totalAmount": 1
+        }
+      },
+      "expectedStatus": 400,
+      "response": {
+        "status": 400,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+          "title": "Bad Request",
+          "status": 400,
+          "detail": "A requisição está malformada ou contém campos inválidos.",
+          "code": "invalid_request",
+          "correlationId": "8bcd0b79dc634433be82b48d76426ad8"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 50,
+      "name": "Corpo incompleto",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/documents/01a2a372-ace5-74f0-a697-a3bac04c71be",
+        "apiKey": "escrita",
+        "json": {
+          "notes": "x"
+        }
+      },
+      "expectedStatus": 400,
+      "response": {
+        "status": 400,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+          "title": "Bad Request",
+          "status": 400,
+          "detail": "A requisição está malformada ou contém campos inválidos.",
+          "code": "invalid_request",
+          "correlationId": "5efebbaa8ced487086c23caa54316a4e"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 51,
+      "name": "Referência interna acima de 60 caracteres",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/documents/01a2a372-ace5-74f0-a697-a3bac04c71be",
+        "apiKey": "escrita",
+        "json": {
+          "notes": null,
+          "internalReference": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "version": 2
+        }
+      },
+      "expectedStatus": 422,
+      "response": {
+        "status": 422,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc4918#section-11.2",
+          "title": "Unprocessable Entity",
+          "status": 422,
+          "detail": "'internalReference' deve ter no máximo 60 caracteres.",
+          "code": "invalid_document",
+          "correlationId": "c08271c6df26407cbca2a7eefb3bf939"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 52,
+      "name": "Atualizar documento inexistente",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/documents/00000000-0000-0000-0000-000000000001",
+        "apiKey": "escrita",
+        "json": {
+          "notes": "Conferido pelo financeiro",
+          "internalReference": "PED-2026-001",
+          "version": 1
+        }
+      },
+      "expectedStatus": 404,
+      "response": {
+        "status": 404,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+          "title": "Not Found",
+          "status": 404,
+          "detail": "Documento 00000000-0000-0000-0000-000000000001 não encontrado.",
+          "code": "document_not_found",
+          "correlationId": "e7916902ca164893a7853123741ab6dd"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 53,
+      "name": "Baixar o XML original",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/01a2a372-ace5-74f0-a697-a3bac04c71be/xml",
+        "apiKey": "escrita"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": "<XML original, 2500 bytes>"
+      },
+      "passed": true
+    },
+    {
+      "id": 54,
+      "name": "Chave de leitura não pode baixar o XML",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/01a2a372-ace5-74f0-a697-a3bac04c71be/xml",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 403,
+      "response": {
+        "status": 403,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+          "title": "Forbidden",
+          "status": 403,
+          "correlationId": "b6f497fef9574f4cba7048f0e5e8a4f3"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 55,
+      "name": "XML de documento inexistente",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/00000000-0000-0000-0000-000000000001/xml",
+        "apiKey": "escrita"
+      },
+      "expectedStatus": 404,
+      "response": {
+        "status": 404,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+          "title": "Not Found",
+          "status": 404,
+          "detail": "Documento 00000000-0000-0000-0000-000000000001 não encontrado.",
+          "code": "document_not_found",
+          "correlationId": "fb4e9c79840e472da56612cbff7daf10"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 56,
+      "name": "Chave de leitura não pode excluir",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/documents/01a2a372-ae15-7ce2-87d4-a8a983927928",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 403,
+      "response": {
+        "status": 403,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+          "title": "Forbidden",
+          "status": 403,
+          "correlationId": "6e89a31494a14c3fa36484992a6a0022"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 57,
+      "name": "Excluir o CT-e",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/documents/01a2a372-ae15-7ce2-87d4-a8a983927928",
+        "apiKey": "escrita"
+      },
+      "expectedStatus": 204,
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "passed": true
+    },
+    {
+      "id": 58,
+      "name": "Documento excluído não é encontrado",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/01a2a372-ae15-7ce2-87d4-a8a983927928",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 404,
+      "response": {
+        "status": 404,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+          "title": "Not Found",
+          "status": 404,
+          "detail": "Documento 01a2a372-ae15-7ce2-87d4-a8a983927928 não encontrado.",
+          "code": "document_not_found",
+          "correlationId": "de2f7c59e46e4fdab6b50aed127f0024"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 59,
+      "name": "Resumo do excluído não é encontrado",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents/01a2a372-ae15-7ce2-87d4-a8a983927928/processing-summary",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 404,
+      "response": {
+        "status": 404,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+          "title": "Not Found",
+          "status": 404,
+          "detail": "Documento 01a2a372-ae15-7ce2-87d4-a8a983927928 não encontrado.",
+          "code": "document_not_found",
+          "correlationId": "7bebfe6653d6458ba6b6e76fdc83d9c9"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 60,
+      "name": "Excluído não aparece na listagem",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/documents",
+        "apiKey": "leitura"
+      },
+      "expectedStatus": 200,
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "01a2a372-ae26-75ee-8f5f-3263f439d67a",
+              "type": "NFSE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-15T13:15:00+00:00",
+              "uf": "SP",
+              "number": 3001,
+              "series": "1",
+              "totalAmount": 500.0,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.622936+00:00"
+            },
+            {
+              "id": "01a2a372-ace5-74f0-a697-a3bac04c71be",
+              "type": "NFE",
+              "issuerCnpj": "11222333000181",
+              "issuerName": "Comercial Exemplo Ltda",
+              "issuedAt": "2026-11-10T17:30:00+00:00",
+              "uf": "SP",
+              "number": 1001,
+              "series": "1",
+              "totalAmount": 1250.5,
+              "status": "Completed",
+              "receivedAt": "2026-12-23T15:08:51.301477+00:00"
+            }
+          ],
+          "page": 1,
+          "pageSize": 20,
+          "totalItems": 2,
+          "totalPages": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 61,
+      "name": "Excluir novamente",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/documents/01a2a372-ae15-7ce2-87d4-a8a983927928",
+        "apiKey": "escrita"
+      },
+      "expectedStatus": 404,
+      "response": {
+        "status": 404,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+          "title": "Not Found",
+          "status": 404,
+          "detail": "Documento 01a2a372-ae15-7ce2-87d4-a8a983927928 não encontrado.",
+          "code": "document_not_found",
+          "correlationId": "f169450b8145443684473bebf11d9ffc"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": 62,
+      "name": "Reenviar um documento excluído",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/documents",
+        "apiKey": "escrita",
+        "multipart": {
+          "field": "file",
+          "filename": "cte.xml",
+          "source": "samples/cte.xml"
+        }
+      },
+      "expectedStatus": 409,
+      "response": {
+        "status": 409,
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+          "title": "Conflict",
+          "status": 409,
+          "detail": "Este documento já foi recebido e excluído; não é possível reenviá-lo.",
+          "code": "document_deleted",
+          "correlationId": "d49b3ed0df074308961f88881fb45a56"
+        }
+      },
+      "passed": true
+    }
+  ]
+}
