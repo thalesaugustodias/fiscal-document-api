@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- A instrumentação de cobertura altera as referências dos assemblies que estes testes verificam. -->
+    <PackageReference Remove="coverlet.collector" />
+    <PackageReference Include="NetArchTest.Rules" />
+    <ProjectReference Include="..\..\src\FiscalDocuments.Api\FiscalDocuments.Api.csproj" />
+    <!-- Alias: Api e Worker têm, cada um, uma classe Program global. -->
+    <ProjectReference Include="..\..\src\FiscalDocuments.Worker\FiscalDocuments.Worker.csproj" Aliases="worker" />
+  </ItemGroup>
+</Project>

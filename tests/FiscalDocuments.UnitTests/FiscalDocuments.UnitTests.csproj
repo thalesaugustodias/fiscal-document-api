@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\FiscalDocuments.Api\FiscalDocuments.Api.csproj" />
+    <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    <None Include="..\..\samples\*.xml" LinkBase="samples" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
