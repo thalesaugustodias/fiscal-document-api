@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Documento fictício, sem valor fiscal. -->
+<NFSe xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00">
+  <infNFSe Id="NFS35503082211222333000181000000000300126111234567890">
+    <xLocEmi>São Paulo</xLocEmi>
+    <xLocPrestacao>São Paulo</xLocPrestacao>
+    <nNFSe>3001</nNFSe>
+    <cLocIncid>3550308</cLocIncid>
+    <cStat>100</cStat>
+    <dhProc>2026-11-15T10:15:00-03:00</dhProc>
+    <nDFSe>3001</nDFSe>
+    <emit>
+      <CNPJ>11222333000181</CNPJ>
+      <xNome>Comercial Exemplo Ltda</xNome>
+      <enderNac>
+        <xLgr>Rua Fictícia</xLgr>
+        <nro>100</nro>
+        <xBairro>Centro</xBairro>
+        <cMun>3550308</cMun>
+        <UF>SP</UF>
+        <CEP>01000000</CEP>
+      </enderNac>
+    </emit>
+    <valores>
+      <vBC>500.00</vBC>
+      <pAliqAplic>5.00</pAliqAplic>
+      <vISSQN>25.00</vISSQN>
+      <vLiq>500.00</vLiq>
+    </valores>
+    <DPS versao="1.00">
+      <infDPS Id="DPS355030821122233300018100001000000000003001">
+        <tpAmb>2</tpAmb>
+        <dhEmi>2026-11-15T10:14:00-03:00</dhEmi>
+        <serie>1</serie>
+        <nDPS>3001</nDPS>
+        <dCompet>2026-11-15</dCompet>
+        <cLocEmi>3550308</cLocEmi>
+        <prest>
+          <CNPJ>11222333000181</CNPJ>
+        </prest>
+        <toma>
+          <CPF>12345678909</CPF>
+          <xNome>Pessoa Fictícia de Exemplo</xNome>
+        </toma>
+        <serv>
+          <locPrest>
+            <cLocPrestacao>3550308</cLocPrestacao>
+          </locPrest>
+          <cServ>
+            <cTribNac>010701</cTribNac>
+            <xDescServ>Suporte técnico em informática</xDescServ>
+          </cServ>
+        </serv>
+        <valores>
+          <vServPrest>
+            <vServ>500.00</vServ>
+          </vServPrest>
+        </valores>
+      </infDPS>
+    </DPS>
+  </infNFSe>
+</NFSe>

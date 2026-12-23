@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Documento fictício, sem valor fiscal. -->
+<cteProc xmlns="http://www.portalfiscal.inf.br/cte" versao="4.00">
+  <CTe>
+    <infCte versao="4.00" Id="CTe41261144455566000183570010000020011123456783">
+      <ide>
+        <cUF>41</cUF>
+        <cCT>12345678</cCT>
+        <CFOP>6353</CFOP>
+        <natOp>Prestação de serviço de transporte</natOp>
+        <mod>57</mod>
+        <serie>1</serie>
+        <nCT>2001</nCT>
+        <dhEmi>2026-11-12T08:00:00-03:00</dhEmi>
+        <tpAmb>2</tpAmb>
+        <modal>01</modal>
+        <cMunIni>4106902</cMunIni>
+        <xMunIni>Curitiba</xMunIni>
+        <UFIni>PR</UFIni>
+        <cMunFim>3550308</cMunFim>
+        <xMunFim>São Paulo</xMunFim>
+        <UFFim>SP</UFFim>
+      </ide>
+      <emit>
+        <CNPJ>44455566000183</CNPJ>
+        <xNome>Transportes Exemplo Ltda</xNome>
+        <enderEmit>
+          <xLgr>Avenida Fictícia</xLgr>
+          <nro>200</nro>
+          <xMun>Curitiba</xMun>
+          <UF>PR</UF>
+        </enderEmit>
+      </emit>
+      <dest>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>Comercial Exemplo Ltda</xNome>
+      </dest>
+      <vPrest>
+        <vTPrest>890.75</vTPrest>
+        <vRec>890.75</vRec>
+      </vPrest>
+      <infCTeNorm>
+        <infCarga>
+          <vCarga>15000.00</vCarga>
+          <proPred>Equipamentos</proPred>
+        </infCarga>
+      </infCTeNorm>
+    </infCte>
+  </CTe>
+  <protCTe versao="4.00">
+    <infProt>
+      <tpAmb>2</tpAmb>
+      <chCTe>41261144455566000183570010000020011123456783</chCTe>
+      <dhRecbto>2026-11-12T08:00:05-03:00</dhRecbto>
+      <nProt>141000000000001</nProt>
+      <cStat>100</cStat>
+      <xMotivo>Autorizado o uso do CT-e</xMotivo>
+    </infProt>
+  </protCTe>
+</cteProc>
