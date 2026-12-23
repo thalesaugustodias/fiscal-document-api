@@ -1,0 +1,43 @@
+@host = http://localhost:8080
+@writerKey = dev-writer-key-do-not-use-in-production
+@readerKey = dev-reader-key-do-not-use-in-production
+@id = 00000000-0000-0000-0000-000000000000
+
+### Enviar uma NF-e (troque por samples/cte.xml ou samples/nfse-nacional.xml)
+POST {{host}}/api/v1/documents
+X-Api-Key: {{writerKey}}
+Content-Type: multipart/form-data; boundary=xml
+
+--xml
+Content-Disposition: form-data; name="file"; filename="nfe.xml"
+Content-Type: application/xml
+
+< ./samples/nfe.xml
+--xml--
+
+### Listar com filtros
+GET {{host}}/api/v1/documents?issuedFrom=2026-11-01&issuedTo=2026-11-30&uf=SP&type=NFE&cnpj=11222333000181&page=1&pageSize=20&sortBy=issuedAt&sortDirection=desc
+X-Api-Key: {{readerKey}}
+
+### Detalhes (preencha @id com o id retornado no envio)
+GET {{host}}/api/v1/documents/{{id}}
+X-Api-Key: {{readerKey}}
+
+### Resumo gerado pelo consumidor
+GET {{host}}/api/v1/documents/{{id}}/processing-summary
+X-Api-Key: {{readerKey}}
+
+### Atualizar anotações
+PUT {{host}}/api/v1/documents/{{id}}
+X-Api-Key: {{writerKey}}
+Content-Type: application/json
+
+{ "notes": "Conferido pelo financeiro", "internalReference": "PED-2026-001", "version": 1 }
+
+### XML original
+GET {{host}}/api/v1/documents/{{id}}/xml
+X-Api-Key: {{writerKey}}
+
+### Excluir
+DELETE {{host}}/api/v1/documents/{{id}}
+X-Api-Key: {{writerKey}}

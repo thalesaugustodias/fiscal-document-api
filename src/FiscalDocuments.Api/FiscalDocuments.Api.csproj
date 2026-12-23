@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+    <ProjectReference Include="..\FiscalDocuments.Infrastructure\FiscalDocuments.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
