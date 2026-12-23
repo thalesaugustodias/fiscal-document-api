@@ -4,5 +4,6 @@
     <Project Path="src/FiscalDocuments.Application/FiscalDocuments.Application.csproj" />
     <Project Path="src/FiscalDocuments.Domain/FiscalDocuments.Domain.csproj" />
     <Project Path="src/FiscalDocuments.Infrastructure/FiscalDocuments.Infrastructure.csproj" />
+    <Project Path="src/FiscalDocuments.Worker/FiscalDocuments.Worker.csproj" />
   </Folder>
 </Solution>
