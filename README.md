@@ -113,7 +113,7 @@ Com o ambiente no ar, `API_KEY=<chave de escrita> scripts/smoke.sh` envia os tr�
 | Consulta por id | 13.802 | 460/s | 10,8 ms | 19,6 ms | 25,5 ms | 0% |
 | Listagem com filtros | 6.169 | 206/s | 24,1 ms | 41,3 ms | 53,7 ms | 0% |
 
-Ao fim da carga, 4.178 documentos aguardavam resumo, e todos foram concluídos em cerca de 4 segundos. A ingestão é, portanto, mais rápida que o consumo sob carga, e o Outbox absorve a diferença. É uma referência curta em máquina compartilhada e banco quase vazio, não uma medida de capacidade.
+Ao fim da carga, 4.178 documentos aguardavam resumo, e todos foram concluídos em cerca de 4 segundos. Sob carga, portanto, a ingestão é mais rápida que a publicação e o consumo dos eventos, e o Outbox e a fila absorvem a diferença. É uma referência curta em máquina compartilhada e banco quase vazio, não uma medida de capacidade.
 
 ```bash
 k6 run -e API_KEY=<chave de escrita> load/documents.js
