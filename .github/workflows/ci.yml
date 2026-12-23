@@ -78,8 +78,19 @@ jobs:
       - name: Teste de carga (k6)
         run: |
           set -a; . ./.env; set +a
-          docker run --rm --network host -v "$PWD:/work:ro" -w /work grafana/k6:1.0.0 run --quiet \
+          docker run --rm --network host -v "$PWD:/work:ro" -w /work grafana/k6:1.0.0 run --quiet --summary-mode=full \
             -e API_KEY="$Authentication__WriterKey" -e VUS=20 -e DURATION=30s load/documents.js
+
+      - name: Todos os eventos da carga foram consumidos
+        run: |
+          set -a; . ./.env; set +a
+          for attempt in $(seq 1 120); do
+            pending="$(curl -fsS -H "X-Api-Key: $Authentication__ReaderKey" "http://localhost:8080/api/v1/documents?status=Received&pageSize=1" | jq .totalItems)"
+            echo "${attempt}: ${pending} documento(s) sem resumo"
+            [[ "$pending" == 0 ]] && exit 0
+            sleep 1
+          done
+          exit 1
 
       - name: Logs em caso de falha
         if: failure()
