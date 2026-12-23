@@ -1,2 +1,5 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FiscalDocuments.Domain/FiscalDocuments.Domain.csproj" />
+  </Folder>
 </Solution>
